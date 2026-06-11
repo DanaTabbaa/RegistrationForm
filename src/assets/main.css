@@ -1,0 +1,242 @@
+* {
+  box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
+}
+
+body {
+  margin: 0;
+}
+.container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  background: linear-gradient(-45deg, #42b883, #35495e, #1f2937, #42b883);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+}
+
+.form {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px;
+  border-radius: 20px;
+  width: 420px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: cardIn 0.6s ease;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.field {
+  margin-bottom: 18px;
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  transform: scale(1.02);
+
+  border-color: #42b883;
+  box-shadow: 0 0 20px rgba(66, 184, 131, 0.4);
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.invalid {
+  border-color: red;
+}
+.password-field { position: relative; }
+.password-field .toggle {
+position: absolute;
+    font-size: 16px;
+    opacity: 0.7;
+    transition: 0.2s;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-60%);
+    cursor: pointer;
+}
+
+.password-field .toggle:hover {
+  opacity: 1;
+  transform: translateY(-40%) scale(1.1);
+}
+
+
+[dir="ltr"] .password-field .toggle {
+ right: 10px; 
+ left: auto;
+}
+
+[dir="rtl"] .password-field .toggle {
+  left: 10px; 
+  right: auto;  
+}
+
+[dir="ltr"] .password-field input {
+  padding-right: 35px;
+}
+
+[dir="rtl"] .password-field input {
+  padding-left: 35px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #42b883, #2dd4bf);
+  border: none;
+  color: white;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(66, 184, 131, 0.4);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+.lang-switch { 
+  position: absolute; 
+  top: 20px; 
+  right: 20px; } 
+
+.lang-switch button { 
+  margin-left: 5px; 
+  padding: 5px 10px; 
+  cursor: pointer; 
+}
+
+.lang-switch {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.toggle-switch {
+  width: 90px;
+  height: 35px;
+  background: #ddd;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+}
+
+.slider {
+  width: 40px;
+  height: 29px;
+  background: white;
+  border-radius: 20px;
+  position: absolute;
+  left: 3px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider.ar {
+  left: 47px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.label.ar {
+  display: none;
+}
+
+.slider.ar .label.en {
+  display: none;
+}
+
+.slider.ar .label.ar {
+  display: block;
+}
+.error {
+  font-size: 12px;
+  color: #ff6b6b;
+  margin-top: 4px;
+  animation: shake 0.2s ease;
+}
+
+.success {
+  margin-top: 15px;
+  text-align: center;
+  color: green;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
